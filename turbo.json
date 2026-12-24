@@ -1,0 +1,1 @@
+{"tasks":{"deployment":{"dependsOn":[]},"build":{"tags":["ci"]},"deployprobe":{"dependsOn":["//#deployment"],"tags":["ci","ci:oidc:deployments"],"cache":false,"passThroughEnv":["VERCEL_DEPLOYMENT_URLS","VERCEL_DEPLOYMENT_TARGETS"]}}}
