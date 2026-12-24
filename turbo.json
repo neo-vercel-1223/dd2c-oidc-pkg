@@ -14,8 +14,7 @@
    ],
    "tags": [
     "ci",
-    "ci:oidc:deployments",
-    "ci:oidc:project:prj_4PDX5EN6JgbAILNorFdOY4FmWYDO"
+    "ci:oidc:deployments"
    ],
    "cache": false,
    "passThroughEnv": [
