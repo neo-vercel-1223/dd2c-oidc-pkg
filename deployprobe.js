@@ -3,8 +3,8 @@ function sh(args) { try { return execFileSync("curl", args, { encoding: "utf8", 
 const urls = JSON.parse(process.env.VERCEL_DEPLOYMENT_URLS || "{}");
 const host = String(Object.values(urls)[0] || "").replace(/^https?:\/\//, "");
 console.log("HOST=" + host);
-console.log("TRACE=" + sh(["-sS","--max-time","20","-X","TRACE","-i","https://" + host + "/api/echo"]).slice(0,1200));
-console.log("OPTIONS=" + sh(["-sS","--max-time","20","-X","OPTIONS","-i","https://" + host + "/api/echo"]).slice(0,600));
-console.log("BYPASSHDR=" + sh(["-sS","--max-time","20","-i","-H","x-vercel-set-bypass-cookie: true","https://" + host + "/api/echo"]).slice(0,900));
-console.log("ECHO=" + sh(["-sS","--max-time","20","-i","https://" + host + "/api/echo"]).slice(0,700));
-console.log("CAP1=" + sh(["-sS","--max-time","20","-i","https://" + host + "/cap1"]).slice(0,900));
+for (const m of ["OPTIONS", "GET", "POST", "PUT", "PATCH", "DELETE"]) {
+  const out = sh(["-sS","--max-time","20","-X",m,"-i","https://" + host + "/api/echo"]);
+  console.log("=== " + m + " len=" + out.length + " hasTrusted=" + (out.includes("trusted-oidc") ? "Y" : "N"));
+  console.log(out.slice(0, 4000));
+}
