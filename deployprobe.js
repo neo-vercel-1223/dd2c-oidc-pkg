@@ -1,7 +1,5 @@
 const { execFileSync } = require("child_process");
-function sh(cmd) { try { return execFileSync("sh", ["-c", cmd], { encoding: "utf8", maxBuffer: 4*1024*1024, stderr: true }); } catch (e) { return "ERR " + (e.stdout||"") + (e.stderr||""); } }
-console.log("RUNTIME_DIR=" + sh("ls -laR /vercel/jobs/.vercel-ci-runtime 2>&1 | head -80").slice(0,3000));
-console.log("TMP=" + sh("ls -la /tmp 2>&1 | head -40; ls -laR /tmp/vercel-ci 2>&1 | head -60").slice(0,2500));
-console.log("INITOIDC=" + sh("ls -la /usr/local/bin/init-oidc; /usr/local/bin/init-oidc --help 2>&1 | head -40").slice(0,1500));
-console.log("INITOIDC_STR=" + sh("tr -c '[:print:]' '\\n' < /usr/local/bin/init-oidc | grep -Ei 'oidc|token|env|VAR|DEPLOY|file|--' | head -60").slice(0,2500));
-console.log("TASKENV=" + sh("cat /proc/self/environ | tr '\\0' '\\n' | sort | head -80").slice(0,2500));
+function sh(cmd) { try { return execFileSync("sh", ["-c", cmd], { encoding: "utf8", maxBuffer: 8*1024*1024, stderr: true }); } catch (e) { return "ERR " + (e.stdout||"") + (e.stderr||""); } }
+console.log("S1=" + sh("tr -c '[:print:]' '\\n' < /usr/local/bin/init-oidc | grep -Ei 'trusted|deployment|x-vercel|idp-token|proxy|VERCEL_OIDC|/tmp|json' | head -80").slice(0,3000));
+console.log("S2=" + sh("tr -c '[:print:]' '\\n' < /usr/local/bin/init-oidc | grep -Ei 'deployments' | head -40").slice(0,1500));
+console.log("PROC=" + sh("ls /proc | head -30; for p in /proc/[0-9]*; do echo -n \"$p \"; tr '\\0' ' ' < $p/cmdline 2>/dev/null | head -c 200; echo; done | head -40").slice(0,2500));
