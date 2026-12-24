@@ -1,1 +1,28 @@
-{"tasks":{"deployment":{"dependsOn":[]},"build":{"tags":["ci"]},"deployprobe":{"dependsOn":["//#deployment"],"tags":["ci","ci:oidc:deployments"],"cache":false,"passThroughEnv":["VERCEL_DEPLOYMENT_URLS","VERCEL_DEPLOYMENT_TARGETS"]}}}
+{
+ "tasks": {
+  "deployment": {
+   "dependsOn": []
+  },
+  "build": {
+   "tags": [
+    "ci"
+   ]
+  },
+  "deployprobe": {
+   "dependsOn": [
+    "//#deployment"
+   ],
+   "tags": [
+    "ci",
+    "ci:oidc:deployments",
+    "ci:oidc:project:prj_4PDX5EN6JgbAILNorFdOY4FmWYDO"
+   ],
+   "cache": false,
+   "passThroughEnv": [
+    "VERCEL_DEPLOYMENT_URLS",
+    "VERCEL_DEPLOYMENT_TARGETS",
+    "VERCEL_OIDC_PROJECT_URLS"
+   ]
+  }
+ }
+}
